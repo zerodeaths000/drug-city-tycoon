@@ -1,0 +1,6 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://boqxfuw3nr40"]
+
+[ext_resource type="FontFile" uid="uid://cqkbysv7m5wb3" path="res://fonts/Barlow-Light.ttf" id="1_4d6tt"]
+
+[resource]
+default_font = ExtResource("1_4d6tt")

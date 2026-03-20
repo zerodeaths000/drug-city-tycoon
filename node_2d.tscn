@@ -1,0 +1,502 @@
+[gd_scene load_steps=25 format=3 uid="uid://1jq7qf55uj4y"]
+
+[ext_resource type="Theme" uid="uid://boqxfuw3nr40" path="res://resources/FontSetter.tres" id="1_d21ai"]
+[ext_resource type="Texture2D" uid="uid://c0j18pwmueuug" path="res://icons/deal_icon.png" id="1_kdubu"]
+[ext_resource type="Texture2D" uid="uid://mtqyr7w22n7b" path="res://icons/source_icon.png" id="1_q6r6c"]
+[ext_resource type="Script" uid="uid://dptu7jsjik7o2" path="res://scenetest.gd" id="1_x0ka3"]
+[ext_resource type="PackedScene" uid="uid://2rpy4hgby75c" path="res://Header.tscn" id="2_4d7sh"]
+[ext_resource type="Texture2D" uid="uid://b8f33dojb6tva" path="res://icons/properties_icon.png" id="2_kdubu"]
+[ext_resource type="Texture2D" uid="uid://c6am21228q6id" path="res://icons/shop_icon.png" id="3_d21ai"]
+[ext_resource type="Texture2D" uid="uid://dkndrfuby21d5" path="res://icons/travel_icon.png" id="4_rj586"]
+[ext_resource type="Texture2D" uid="uid://bslamxi5qjqoe" path="res://icons/inventory_icon.png" id="5_4d7sh"]
+[ext_resource type="Script" uid="uid://c8e7yo1cq1evk" path="res://button_manager.gd" id="8_nr8wp"]
+[ext_resource type="Script" uid="uid://jswcalt155sw" path="res://ScrollManager.gd" id="10_hqns4"]
+[ext_resource type="Texture2D" uid="uid://dfgjn6b3vp2vd" path="res://assets/up_arrow.svg" id="10_ir8iy"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_y32ns"]
+load_path = "res://.godot/imported/city_skyline.png-2fcd081b536d037692de2dbee737c1f8.ctex"
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d21ai"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0hol4"]
+content_margin_top = 12.0
+bg_color = Color(0.14902, 0.172549, 0.211765, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8, 0.8, 0.690196, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_epypp"]
+content_margin_top = 12.0
+bg_color = Color(0.0980392, 0.121569, 0.160784, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wtcfe"]
+content_margin_top = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.0784314, 0.0980392, 0.137255, 0.862745)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hqns4"]
+bg_color = Color(0.286275, 0.286275, 0.34902, 1)
+border_width_top = 5
+border_width_bottom = 5
+
+[sub_resource type="Animation" id="Animation_hqns4"]
+resource_name = "toggle_inv"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("InventoryList:custom_minimum_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 400)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("InventoryList:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("InventoryList:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.0036),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_x0ka3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("InventoryList:custom_minimum_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("InventoryList:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("InventoryList:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0h7mo"]
+_data = {
+&"RESET": SubResource("Animation_x0ka3"),
+&"toggle_inv": SubResource("Animation_hqns4")
+}
+
+[sub_resource type="Animation" id="Animation_0h7mo"]
+resource_name = "stash_toggle"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StashList:custom_minimum_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 400)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("StashList:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("StashList:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.0018),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_nr8wp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StashList:custom_minimum_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("StashList:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("StashList:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_d2bti"]
+_data = {
+&"RESET": SubResource("Animation_nr8wp"),
+&"stash_toggle": SubResource("Animation_0h7mo")
+}
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_x0ka3")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+texture = SubResource("CompressedTexture2D_y32ns")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MainLayout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_d21ai")
+
+[node name="Header" parent="MainLayout" instance=ExtResource("2_4d7sh")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TopSpacer" type="Control" parent="MainLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.65
+
+[node name="CenterContainer" type="CenterContainer" parent="MainLayout"]
+layout_mode = 2
+size_flags_vertical = 6
+
+[node name="ButtonGrid" type="GridContainer" parent="MainLayout/CenterContainer"]
+layout_mode = 2
+theme_override_constants/h_separation = 120
+theme_override_constants/v_separation = 95
+columns = 2
+script = ExtResource("8_nr8wp")
+
+[node name="DealButton" type="Button" parent="MainLayout/CenterContainer/ButtonGrid"]
+custom_minimum_size = Vector2(380, 235)
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.8, 0.8, 0.690196, 1)
+theme_override_colors/icon_hover_color = Color(0.8, 0.8, 0.690196, 1)
+theme_override_font_sizes/font_size = 55
+theme_override_styles/focus = SubResource("StyleBoxEmpty_d21ai")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0hol4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_epypp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_wtcfe")
+text = "Deal"
+icon = ExtResource("1_kdubu")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="SourceButton" type="Button" parent="MainLayout/CenterContainer/ButtonGrid"]
+custom_minimum_size = Vector2(380, 235)
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.8, 0.8, 0.690196, 1)
+theme_override_colors/icon_hover_color = Color(0.8, 0.8, 0.690196, 1)
+theme_override_font_sizes/font_size = 55
+theme_override_styles/focus = SubResource("StyleBoxEmpty_d21ai")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0hol4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_epypp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_wtcfe")
+text = "Source"
+icon = ExtResource("1_q6r6c")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="PropertiesButton" type="Button" parent="MainLayout/CenterContainer/ButtonGrid"]
+custom_minimum_size = Vector2(380, 235)
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.8, 0.8, 0.690196, 1)
+theme_override_colors/icon_hover_color = Color(0.8, 0.8, 0.690196, 1)
+theme_override_font_sizes/font_size = 55
+theme_override_styles/focus = SubResource("StyleBoxEmpty_d21ai")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0hol4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_epypp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_wtcfe")
+text = "Properties"
+icon = ExtResource("2_kdubu")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="ShopButton" type="Button" parent="MainLayout/CenterContainer/ButtonGrid"]
+custom_minimum_size = Vector2(380, 235)
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.8, 0.8, 0.690196, 1)
+theme_override_colors/icon_hover_color = Color(0.8, 0.8, 0.690196, 1)
+theme_override_font_sizes/font_size = 55
+theme_override_styles/focus = SubResource("StyleBoxEmpty_d21ai")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0hol4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_epypp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_wtcfe")
+text = "Shop"
+icon = ExtResource("3_d21ai")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="TravelButton" type="Button" parent="MainLayout/CenterContainer/ButtonGrid"]
+custom_minimum_size = Vector2(380, 235)
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.8, 0.8, 0.690196, 1)
+theme_override_colors/icon_hover_color = Color(0.8, 0.8, 0.690196, 1)
+theme_override_font_sizes/font_size = 55
+theme_override_styles/focus = SubResource("StyleBoxEmpty_d21ai")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0hol4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_epypp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_wtcfe")
+text = "Travel"
+icon = ExtResource("4_rj586")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="StashButton" type="Button" parent="MainLayout/CenterContainer/ButtonGrid"]
+custom_minimum_size = Vector2(380, 235)
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.8, 0.8, 0.690196, 1)
+theme_override_colors/icon_hover_color = Color(0.8, 0.8, 0.690196, 1)
+theme_override_font_sizes/font_size = 55
+theme_override_styles/focus = SubResource("StyleBoxEmpty_d21ai")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0hol4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_epypp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_wtcfe")
+text = "Stash"
+icon = ExtResource("5_4d7sh")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="BottomSpacer" type="Control" parent="MainLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.5
+
+[node name="InventoryScreen" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_d21ai")
+
+[node name="MainVBox" type="VBoxContainer" parent="InventoryScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Header" parent="InventoryScreen/MainVBox" instance=ExtResource("2_4d7sh")]
+layout_mode = 2
+
+[node name="GlobalScroll" type="ScrollContainer" parent="InventoryScreen/MainVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ScrollContent" type="VBoxContainer" parent="InventoryScreen/MainVBox/GlobalScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("10_hqns4")
+
+[node name="InventorySection" type="VBoxContainer" parent="InventoryScreen/MainVBox/GlobalScroll/ScrollContent"]
+layout_mode = 2
+
+[node name="InventoryToggle" type="Button" parent="InventoryScreen/MainVBox/GlobalScroll/ScrollContent/InventorySection"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+theme_override_styles/normal = SubResource("StyleBoxFlat_hqns4")
+icon = ExtResource("10_ir8iy")
+icon_alignment = 2
+
+[node name="InvText" type="Label" parent="InventoryScreen/MainVBox/GlobalScroll/ScrollContent/InventorySection/InventoryToggle"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -152.5
+offset_top = -36.0
+offset_right = 152.5
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 60
+text = "INVENTORY"
+
+[node name="InventoryList" type="VBoxContainer" parent="InventoryScreen/MainVBox/GlobalScroll/ScrollContent/InventorySection"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
+[node name="DrugItem" type="VBoxContainer" parent="InventoryScreen/MainVBox/GlobalScroll/ScrollContent/InventorySection/InventoryList"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="InventoryOpen" type="AnimationPlayer" parent="InventoryScreen/MainVBox/GlobalScroll/ScrollContent/InventorySection"]
+libraries = {
+&"": SubResource("AnimationLibrary_0h7mo")
+}
+
+[node name="StashSection" type="VBoxContainer" parent="InventoryScreen/MainVBox/GlobalScroll/ScrollContent"]
+layout_mode = 2
+
+[node name="StashToggle" type="Button" parent="InventoryScreen/MainVBox/GlobalScroll/ScrollContent/StashSection"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+theme_override_styles/normal = SubResource("StyleBoxFlat_hqns4")
+icon = ExtResource("10_ir8iy")
+icon_alignment = 2
+
+[node name="StashText" type="Label" parent="InventoryScreen/MainVBox/GlobalScroll/ScrollContent/StashSection/StashToggle"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -152.5
+offset_top = -36.0
+offset_right = 152.5
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 60
+text = "STASH IN CITY"
+
+[node name="StashList" type="VBoxContainer" parent="InventoryScreen/MainVBox/GlobalScroll/ScrollContent/StashSection"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
+[node name="DrugItem" type="VBoxContainer" parent="InventoryScreen/MainVBox/GlobalScroll/ScrollContent/StashSection/StashList"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="StashOpen" type="AnimationPlayer" parent="InventoryScreen/MainVBox/GlobalScroll/ScrollContent/StashSection"]
+libraries = {
+&"": SubResource("AnimationLibrary_d2bti")
+}
+
+[node name="Label" type="Label" parent="InventoryScreen/MainVBox/GlobalScroll/ScrollContent/StashSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 106
+text = "ASD"
+horizontal_alignment = 1
+vertical_alignment = 1

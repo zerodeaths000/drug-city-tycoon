@@ -1,0 +1,392 @@
+[gd_scene load_steps=24 format=3 uid="uid://b2unyny1kbgc6"]
+
+[ext_resource type="Theme" uid="uid://boqxfuw3nr40" path="res://resources/FontSetter.tres" id="1_4epum"]
+[ext_resource type="Script" uid="uid://dkbbfblporfxa" path="res://scripts/HeaderManager.gd" id="2_kucie"]
+[ext_resource type="Texture2D" uid="uid://cr12eu4evla3b" path="res://icons/cash_icon.png" id="3_8xn2g"]
+[ext_resource type="Texture2D" uid="uid://kndbp0v12nie" path="res://icons/black_cash_icon.png" id="4_b541n"]
+[ext_resource type="Texture2D" uid="uid://ugjyub3scihe" path="res://icons/city_icon_2.png" id="5_n787p"]
+[ext_resource type="Texture2D" uid="uid://cobjf1p5ih7wt" path="res://icons/health_icon.png" id="6_6a2vb"]
+[ext_resource type="Texture2D" uid="uid://b3npd540oneop" path="res://icons/armor_icon.png" id="7_t4mou"]
+[ext_resource type="Script" uid="uid://c8e7yo1cq1evk" path="res://button_manager.gd" id="8_scktg"]
+[ext_resource type="Texture2D" uid="uid://c0j18pwmueuug" path="res://icons/deal_icon.png" id="9_mckt2"]
+[ext_resource type="Texture2D" uid="uid://mtqyr7w22n7b" path="res://icons/source_icon.png" id="10_m4c80"]
+[ext_resource type="Texture2D" uid="uid://b8f33dojb6tva" path="res://icons/properties_icon.png" id="11_i4q1n"]
+[ext_resource type="Texture2D" uid="uid://c6am21228q6id" path="res://icons/shop_icon.png" id="12_dtjj5"]
+[ext_resource type="Texture2D" uid="uid://dkndrfuby21d5" path="res://icons/travel_icon.png" id="13_ivl67"]
+[ext_resource type="Texture2D" uid="uid://bslamxi5qjqoe" path="res://icons/inventory_icon.png" id="14_oee3c"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0e48y"]
+bg_color = Color(0.164706, 0.160784, 0.227451, 1)
+border_width_bottom = 4
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kdubu"]
+bg_color = Color(0.117647, 0.117647, 0.117647, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_blend = true
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0h7mo"]
+bg_color = Color(0.117647, 0.117647, 0.117647, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d2bti"]
+bg_color = Color(0.784314, 0.14902, 0.129412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nr8wp"]
+bg_color = Color(0.784314, 0.14902, 0.129412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d21ai"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0hol4"]
+content_margin_top = 12.0
+bg_color = Color(0.14902, 0.172549, 0.211765, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8, 0.8, 0.690196, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_epypp"]
+content_margin_top = 12.0
+bg_color = Color(0.0980392, 0.121569, 0.160784, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wtcfe"]
+content_margin_top = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.0784314, 0.0980392, 0.137255, 0.862745)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+corner_detail = 20
+
+[node name="MainLayout" type="VBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_4epum")
+
+[node name="Header" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 330)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0e48y")
+script = ExtResource("2_kucie")
+
+[node name="HeaderContainer" type="MarginContainer" parent="Header"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 103
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 20
+
+[node name="HeaderPadding" type="HBoxContainer" parent="Header/HeaderContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="LeftStats" type="VBoxContainer" parent="Header/HeaderContainer/HeaderPadding"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 9
+alignment = 1
+
+[node name="Cash" type="HBoxContainer" parent="Header/HeaderContainer/HeaderPadding/LeftStats"]
+layout_mode = 2
+
+[node name="CashIcon" type="TextureRect" parent="Header/HeaderContainer/HeaderPadding/LeftStats/Cash"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.15
+texture = ExtResource("3_8xn2g")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="CashLabel" type="RichTextLabel" parent="Header/HeaderContainer/HeaderPadding/LeftStats/Cash"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 41
+bbcode_enabled = true
+text = ": 999999999$"
+
+[node name="BlackCash" type="HBoxContainer" parent="Header/HeaderContainer/HeaderPadding/LeftStats"]
+layout_mode = 2
+alignment = 1
+
+[node name="BlackCashIcon" type="TextureRect" parent="Header/HeaderContainer/HeaderPadding/LeftStats/BlackCash"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.15
+texture = ExtResource("4_b541n")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="BlackCashLabel" type="RichTextLabel" parent="Header/HeaderContainer/HeaderPadding/LeftStats/BlackCash"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 41
+bbcode_enabled = true
+text = ": 999999999$"
+
+[node name="AvatarCircle" type="Panel" parent="Header/HeaderContainer/HeaderPadding"]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_kdubu")
+
+[node name="RightStats" type="VBoxContainer" parent="Header/HeaderContainer/HeaderPadding"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 9
+alignment = 2
+
+[node name="City" type="HBoxContainer" parent="Header/HeaderContainer/HeaderPadding/RightStats"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 2
+
+[node name="CityIcon" type="TextureRect" parent="Header/HeaderContainer/HeaderPadding/RightStats/City"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("5_n787p")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="CityLabel" type="RichTextLabel" parent="Header/HeaderContainer/HeaderPadding/RightStats/City"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 41
+bbcode_enabled = true
+text = ": New York"
+fit_content = true
+autowrap_mode = 0
+
+[node name="Health" type="HBoxContainer" parent="Header/HeaderContainer/HeaderPadding/RightStats"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 2
+
+[node name="HealthIcon" type="TextureRect" parent="Header/HeaderContainer/HeaderPadding/RightStats/Health"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("6_6a2vb")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="HealthBar" type="ProgressBar" parent="Header/HeaderContainer/HeaderPadding/RightStats/Health"]
+custom_minimum_size = Vector2(280, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 33
+theme_override_styles/background = SubResource("StyleBoxFlat_0h7mo")
+theme_override_styles/fill = SubResource("StyleBoxFlat_d2bti")
+max_value = 200.0
+show_percentage = false
+
+[node name="HealthAmount" type="RichTextLabel" parent="Header/HeaderContainer/HeaderPadding/RightStats/Health/HealthBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 29
+text = "200/200"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Armor" type="HBoxContainer" parent="Header/HeaderContainer/HeaderPadding/RightStats"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 2
+
+[node name="ArmorIcon" type="TextureRect" parent="Header/HeaderContainer/HeaderPadding/RightStats/Armor"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("7_t4mou")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="ArmorBar" type="ProgressBar" parent="Header/HeaderContainer/HeaderPadding/RightStats/Armor"]
+custom_minimum_size = Vector2(280, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 33
+theme_override_styles/background = SubResource("StyleBoxFlat_0h7mo")
+theme_override_styles/fill = SubResource("StyleBoxFlat_nr8wp")
+max_value = 200.0
+show_percentage = false
+
+[node name="ArmorAmount" type="RichTextLabel" parent="Header/HeaderContainer/HeaderPadding/RightStats/Armor/ArmorBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 29
+text = "200/200"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TopSpacer" type="Control" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.65
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 6
+
+[node name="ButtonGrid" type="GridContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/h_separation = 120
+theme_override_constants/v_separation = 95
+columns = 2
+script = ExtResource("8_scktg")
+
+[node name="DealButton" type="Button" parent="CenterContainer/ButtonGrid"]
+custom_minimum_size = Vector2(380, 235)
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.8, 0.8, 0.690196, 1)
+theme_override_colors/icon_hover_color = Color(0.8, 0.8, 0.690196, 1)
+theme_override_font_sizes/font_size = 55
+theme_override_styles/focus = SubResource("StyleBoxEmpty_d21ai")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0hol4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_epypp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_wtcfe")
+text = "Deal"
+icon = ExtResource("9_mckt2")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="SourceButton" type="Button" parent="CenterContainer/ButtonGrid"]
+custom_minimum_size = Vector2(380, 235)
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.8, 0.8, 0.690196, 1)
+theme_override_colors/icon_hover_color = Color(0.8, 0.8, 0.690196, 1)
+theme_override_font_sizes/font_size = 55
+theme_override_styles/focus = SubResource("StyleBoxEmpty_d21ai")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0hol4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_epypp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_wtcfe")
+text = "Source"
+icon = ExtResource("10_m4c80")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="PropertiesButton" type="Button" parent="CenterContainer/ButtonGrid"]
+custom_minimum_size = Vector2(380, 235)
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.8, 0.8, 0.690196, 1)
+theme_override_colors/icon_hover_color = Color(0.8, 0.8, 0.690196, 1)
+theme_override_font_sizes/font_size = 55
+theme_override_styles/focus = SubResource("StyleBoxEmpty_d21ai")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0hol4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_epypp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_wtcfe")
+text = "Properties"
+icon = ExtResource("11_i4q1n")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="ShopButton" type="Button" parent="CenterContainer/ButtonGrid"]
+custom_minimum_size = Vector2(380, 235)
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.8, 0.8, 0.690196, 1)
+theme_override_colors/icon_hover_color = Color(0.8, 0.8, 0.690196, 1)
+theme_override_font_sizes/font_size = 55
+theme_override_styles/focus = SubResource("StyleBoxEmpty_d21ai")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0hol4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_epypp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_wtcfe")
+text = "Shop"
+icon = ExtResource("12_dtjj5")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="TravelButton" type="Button" parent="CenterContainer/ButtonGrid"]
+custom_minimum_size = Vector2(380, 235)
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.8, 0.8, 0.690196, 1)
+theme_override_colors/icon_hover_color = Color(0.8, 0.8, 0.690196, 1)
+theme_override_font_sizes/font_size = 55
+theme_override_styles/focus = SubResource("StyleBoxEmpty_d21ai")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0hol4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_epypp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_wtcfe")
+text = "Travel"
+icon = ExtResource("13_ivl67")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="StashButton" type="Button" parent="CenterContainer/ButtonGrid"]
+custom_minimum_size = Vector2(380, 235)
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.8, 0.8, 0.690196, 1)
+theme_override_colors/icon_hover_color = Color(0.8, 0.8, 0.690196, 1)
+theme_override_font_sizes/font_size = 55
+theme_override_styles/focus = SubResource("StyleBoxEmpty_d21ai")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0hol4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_epypp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_wtcfe")
+text = "Stash"
+icon = ExtResource("14_oee3c")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="BottomSpacer" type="Control" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.5
